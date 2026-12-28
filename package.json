@@ -1,0 +1,6 @@
+{
+  "name": "auto-perfection-centre",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}

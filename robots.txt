@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /owner
+Disallow: /api/
+
+# Replace with the live domain once it is set up, for example https://autoperfectioncentre.com.gh
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
