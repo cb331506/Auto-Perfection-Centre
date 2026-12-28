@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auto Perfection Centre</title>
+<meta name="description" content="Auto Perfection Centre in Accra: diagnostics, mechanical repair, spray painting and detailing at Star Oil, La-Bawaleshi Road. Open 24/7. Book online or call +233 54 730 5045.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRepair","name":"Auto Perfection Centre","telephone":"+233547305045","address":{"@type":"PostalAddress","streetAddress":"Star Oil, La-Bawaleshi Road","addressLocality":"Accra","addressCountry":"GH"},"openingHours":"Mo-Su 00:00-23:59"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f7f5fd; --line: #e7e2f3; --fg: #1c1530; --muted: #6b6482;
+  --accent: #6d28d9; --accent-deep: #4c1d95; --accent-soft: #ede7fb; --accent-ink: #ffffff;
+  --ok: #15803d; --bad: #b91c1c;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5.6vw, 3.9rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.01em; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 16px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding: 10px 18px; border-radius: 12px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); font: 600 15px var(--body);
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.ghost { background: #fff; color: var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); color: var(--accent-deep); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 20; background: #fff; color: var(--accent); padding: 8px 12px; border-radius: 8px; }
+.skip:focus { left: 16px; }
+
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.brand { font: 700 17px var(--display); letter-spacing: -0.01em; text-decoration: none; color: var(--fg); }
+.brand span { color: var(--accent); }
+nav.links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+nav.links a { text-decoration: none; }
+nav.links a:hover { color: var(--accent); }
+@media (max-width: 560px) { nav.links { display: none; } }
+
+.hero { margin-top: 20px; padding: clamp(32px, 6vw, 64px); background: var(--accent); color: var(--accent-ink); border-radius: 24px; }
+.hero .eyebrow { color: #e9ddff; }
+.hero h1 { margin-top: 14px; max-width: 18ch; }
+.hero .lede { margin-top: 18px; font-size: 1.06rem; color: #efe8ff; max-width: 52ch; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.hero .btn.ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+.pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 14px; color: #efe8ff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 14px; }
+.pill i { width: 8px; height: 8px; border-radius: 50%; background: #b7f7cf; display: inline-block; }
+
+section.block { padding-block: 56px; }
+section.block + section.block { border-top: 1px solid var(--line); }
+.sub { margin-top: 10px; color: var(--muted); }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; }
+.card .tag { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 700 15px var(--display); }
+.card h3 { font-size: 1.12rem; margin-top: 14px; }
+.card p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+
+.reviews { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px; align-items: start; }
+@media (max-width: 720px) { .reviews { grid-template-columns: minmax(0, 1fr); } }
+.score { font: 700 clamp(3.5rem, 9vw, 5.5rem) var(--display); line-height: 1; color: var(--accent); margin-top: 8px; }
+.quotes { display: grid; gap: 14px; min-width: 0; }
+.quotes blockquote { margin: 0; padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 14px 14px 0; }
+.quotes cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; color: var(--muted); }
+.note, .fine { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+form.book { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 24px; }
+form.book label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); min-width: 0; font-weight: 500; }
+form.book .full { grid-column: 1 / -1; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid #d6cfe8; background: #fff; color: var(--fg); font: 16px var(--body); }
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--bad); }
+form.book .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; grid-column: 1 / -1; }
+#book-status { font-size: 15px; min-height: 1.5em; flex: 1; }
+#book-status.ok { color: var(--ok); }
+#book-status.err { color: var(--bad); }
+
+.privacy { border-top: 1px solid var(--line); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+
+#assist-toggle { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 8; box-shadow: 0 10px 30px rgba(76,29,149,.35); }
+#assist {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 64px);
+  width: min(380px, calc(100vw - 32px)); height: min(480px, 60vh); display: none; flex-direction: column; z-index: 8;
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 20px 50px rgba(76,29,149,.22); overflow: hidden;
+}
+#assist.open { display: flex; }
+#assist header { padding: 14px 16px; background: var(--accent); color: #fff; font: 600 15px var(--display); }
+#assist .log { flex: 1; overflow-y: auto; padding: 12px; display: grid; gap: 10px; align-content: start; min-height: 0; background: var(--surface); }
+.msg { padding: 9px 12px; border-radius: 14px; max-width: 88%; font-size: 15px; white-space: pre-wrap; word-wrap: break-word; }
+.msg.user { justify-self: end; background: var(--accent); color: #fff; }
+.msg.bot { justify-self: start; background: #fff; border: 1px solid var(--line); }
+#assist form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: #fff; }
+#assist input { min-height: 42px; }
+#assist form .btn { min-height: 42px; }
+
+#liquid { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+@media (prefers-reduced-motion: reduce) { #liquid { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="liquid" aria-hidden="true"></canvas>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Auto Perfection <span>Centre</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#book">Book</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="eyebrow">Auto repair, Accra</p>
+    <h1>Honest diagnosis, then the work done properly.</h1>
+    <p class="lede">Mechanical repairs, diagnostics, spray painting and detailing at Star Oil, La-Bawaleshi Road. Open 24/7.</p>
+    <div class="actions">
+      <a class="btn" href="#book">Book a service</a>
+      <a class="btn ghost" href="tel:+233547305045">Call +233 54 730 5045</a>
+      <a class="btn ghost" href="https://wa.me/233547305045" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+    <div class="pill"><i aria-hidden="true"></i> Open 24/7 · 4.9 on Google from 71 reviews</div>
+  </section>
+
+  <section class="block" id="services">
+    <p class="eyebrow">What we do</p>
+    <h2>One workshop for the whole car.</h2>
+    <div class="services">
+      <article class="card"><div class="tag">D</div><h3>Diagnostics</h3><p>We find the fault before we touch the car, and explain it in plain words.</p></article>
+      <article class="card"><div class="tag">M</div><h3>Mechanical repair</h3><p>Engine, brakes, suspension, and the faults other garages could not pin down.</p></article>
+      <article class="card"><div class="tag">S</div><h3>Spray painting</h3><p>Panel repaint and full respray, matched and finished to a clean standard.</p></article>
+      <article class="card"><div class="tag">C</div><h3>Detailing and care</h3><p>Interior and exterior detailing to bring a car back to showroom condition.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="reviews">
+    <div class="reviews">
+      <div>
+        <p class="eyebrow">Google reviews</p>
+        <div class="score" aria-label="4.9 out of 5">4.9</div>
+        <p class="note">From 71 Google reviews. Quotes are paraphrased from customer reviews.</p>
+      </div>
+      <div class="quotes">
+        <blockquote>Customers say the team stayed calm, found a fault other garages had missed, and explained every step.<cite>Paraphrased from a customer review</cite></blockquote>
+        <blockquote>Owners describe clear communication, fair pricing, and a check on the finished work before the car goes home.<cite>Paraphrased from customer reviews</cite></blockquote>
+        <blockquote>Several people mention that the spray work and wheel alignment came back looking new.<cite>Paraphrased from customer reviews</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="book">
+    <p class="eyebrow">Booking</p>
+    <h2>Send a booking request.</h2>
+    <p class="sub">We confirm each request by phone before any work starts.</p>
+    <form class="book" id="book-form" novalidate>
+      <label>Your name<input name="name" id="f-name" required minlength="2" maxlength="80" autocomplete="name"></label>
+      <label>Phone or WhatsApp<input name="phone" id="f-phone" required type="tel" maxlength="20" autocomplete="tel" placeholder="+233 ..."></label>
+      <label>Car make and model<input name="vehicle" id="f-vehicle" maxlength="80"></label>
+      <label>What do you need?
+        <select name="service" id="f-service">
+          <option>Diagnostics</option>
+          <option>Mechanical repair</option>
+          <option>Spray painting</option>
+          <option>Detailing</option>
+          <option>Not sure</option>
+        </select>
+      </label>
+      <label>Preferred date<input name="preferred" id="f-date" type="date"></label>
+      <label class="full">Describe the problem or the job<textarea name="notes" id="f-notes" rows="3" maxlength="1000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <div class="row">
+        <button class="btn" type="submit" id="book-submit">Send request</button>
+        <span id="book-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <p class="fine">Your details go only to the workshop team. <a href="#privacy">How we use them</a>.</p>
+  </section>
+
+  <section class="block" id="visit">
+    <p class="eyebrow">Find us</p>
+    <h2>Star Oil, La-Bawaleshi Road, Accra.</h2>
+    <p class="sub">Open 24/7. Call <strong style="color:var(--fg)">+233 54 730 5045</strong> if you want a particular slot, or <a href="https://wa.me/233547305045" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">message us on WhatsApp</a>.</p>
+  </section>
+
+  <section class="block privacy" id="privacy" aria-labelledby="privacy-title">
+    <p class="eyebrow">Privacy</p>
+    <h2 id="privacy-title" style="font-size:1.5rem">How we use your details</h2>
+    <p class="sub">We ask for your name, phone number, car details and a description of the job, so we can call you about your booking. We use them only for that.</p>
+    <p class="sub">To see, correct or delete your details, call +233 54 730 5045 or message us on WhatsApp.</p>
+    <p class="fine">Draft wording. The workshop must confirm how long requests are kept before this page goes live.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Auto Perfection Centre</span>
+    <span>Star Oil, La-Bawaleshi Road, Accra · +233 54 730 5045 · <a href="/owner">Staff sign-in</a></span>
+  </div>
+</footer>
+
+<button class="btn" id="assist-toggle" aria-expanded="false" aria-controls="assist">Ask us</button>
+<section id="assist" aria-label="Website assistant">
+  <header>Ask Auto Perfection</header>
+  <div class="log" id="assist-log" aria-live="polite">
+    <div class="msg bot">Hi. Ask about our services, hours or how to book.</div>
+  </div>
+  <form id="assist-form">
+    <input id="assist-input" placeholder="Type your question" aria-label="Your question" maxlength="500" required>
+    <button class="btn" type="submit" id="assist-send">Send</button>
+  </form>
+</section>
+
+<script>
+/* Liquid cursor: trailing purple blobs that follow the pointer. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("liquid");
+  const ctx = c.getContext("2d");
+  let w, h;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  size(); addEventListener("resize", size);
+  const blobs = Array.from({ length: 14 }, () => ({ x: w / 2, y: h / 2 }));
+  let tx = w / 2, ty = h / 2;
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  const col = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#6d28d9";
+  const tick = () => {
+    ctx.clearRect(0, 0, w, h);
+    let px = tx, py = ty;
+    blobs.forEach((b, i) => {
+      b.x += (px - b.x) * (0.32 - i * 0.018);
+      b.y += (py - b.y) * (0.32 - i * 0.018);
+      px = b.x; py = b.y;
+      const r = Math.max(4, 24 - i * 1.5);
+      const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+      g.addColorStop(0, col);
+      g.addColorStop(1, "rgba(109,40,217,0)");
+      ctx.globalAlpha = 0.45 - i * 0.025;
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+
+/* Booking form: validates, then posts to /api/bookings. */
+(() => {
+  const form = document.getElementById("book-form");
+  const statusEl = document.getElementById("book-status");
+  const submitBtn = document.getElementById("book-submit");
+  const dateEl = document.getElementById("f-date");
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  dateEl.min = today;
+  const setStatus = (text, kind = "") => { statusEl.textContent = text; statusEl.className = kind; };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const body = Object.fromEntries(fd.entries());
+    document.querySelectorAll("[aria-invalid]").forEach(el => el.removeAttribute("aria-invalid"));
+
+    // Quick client-side checks. The server checks again.
+    const phoneDigits = (body.phone || "").replace(/\D/g, "");
+    let bad = null;
+    if ((body.name || "").trim().length < 2) bad = ["f-name", "Please enter your name."];
+    else if (!/^\+?[0-9 ()-]+$/.test(body.phone || "") || phoneDigits.length < 9) bad = ["f-phone", "Please enter a valid phone number."];
+    else if (body.preferred && body.preferred < today) bad = ["f-date", "Please choose today or a later date."];
+    if (bad) {
+      const el = document.getElementById(bad[0]);
+      el.setAttribute("aria-invalid", "true");
+      el.focus();
+      setStatus(bad[1], "err");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    setStatus("Sending...");
+    try {
+      const r = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        if (data.fields) {
+          const first = Object.keys(data.fields)[0];
+          const el = document.getElementById("f-" + first);
+          if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+        }
+        setStatus(data.error || "Something went wrong. Please call us.", "err");
+        return;
+      }
+      form.reset();
+      setStatus("Request received. We will call you to confirm, or message us on WhatsApp at +233 54 730 5045 if you prefer.", "ok");
+    } catch {
+      setStatus("Could not reach the booking service. Please call +233 54 730 5045.", "err");
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+})();
+
+/* Assistant: posts the conversation to /api/chat. */
+(() => {
+  const toggle = document.getElementById("assist-toggle");
+  const panel = document.getElementById("assist");
+  const log = document.getElementById("assist-log");
+  const aForm = document.getElementById("assist-form");
+  const aInput = document.getElementById("assist-input");
+  const aSend = document.getElementById("assist-send");
+  const turns = [];
+
+  toggle.addEventListener("click", () => {
+    const open = panel.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) aInput.focus();
+  });
+
+  const bubble = (cls, text) => {
+    const d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  };
+
+  aForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const q = aInput.value.trim();
+    if (!q) return;
+    aInput.value = "";
+    bubble("user", q);
+    turns.push({ role: "user", content: q });
+    aSend.disabled = true;
+    const out = bubble("bot", "Thinking...");
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ messages: turns }),
+      });
+      const data = await r.json().catch(() => ({}));
+      const text = data.text || data.error || "The assistant is unavailable right now. Please call +233 54 730 5045.";
+      out.textContent = text;
+      if (data.text) turns.push({ role: "assistant", content: data.text });
+    } catch {
+      out.textContent = "The assistant is unavailable right now. Please call +233 54 730 5045.";
+    } finally {
+      aSend.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>

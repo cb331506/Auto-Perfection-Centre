@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff sign-in · Auto Perfection Centre</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f7f5fd; --line: #e7e2f3; --fg: #1c1530; --muted: #6b6482;
+  --accent: #6d28d9; --accent-deep: #4c1d95; --accent-soft: #ede7fb; --accent-ink: #ffffff;
+  --ok: #15803d; --bad: #b91c1c;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--fg); font: 15px/1.5 var(--body);
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+h1, h2 { font-family: var(--display); margin: 0; line-height: 1.15; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px 20px; }
+.brand { font: 700 17px var(--display); }
+.brand span { color: var(--accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 12px;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 600 15px var(--body); cursor: pointer; }
+.btn:hover { background: var(--accent-deep); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn.ghost { background: #fff; color: var(--accent); }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.login { max-width: 420px; margin: 40px auto; }
+.login p { color: var(--muted); margin: 8px 0 18px; }
+label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); font-weight: 500; margin-bottom: 14px; }
+input, select { width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 12px; border: 1px solid #d6cfe8; background: #fff; color: var(--fg); font: 16px var(--body); }
+input:focus, select:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+#login-msg, #list-msg { font-size: 14px; min-height: 1.4em; margin-top: 10px; }
+.err { color: var(--bad); }
+.ok { color: var(--ok); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.chip b { color: var(--fg); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 760px; background: #fff; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--surface); }
+td small { display: block; color: var(--muted); }
+select.status { width: auto; min-height: 36px; padding: 6px 10px; font-size: 14px; border-radius: 10px; }
+.empty { text-align: center; color: var(--muted); padding: 28px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/">Auto Perfection <span>Centre</span> · Staff</a>
+    <button class="btn ghost small" id="signout" type="button" hidden>Sign out</button>
+  </div>
+
+  <!-- Sign-in -->
+  <section id="login-view" class="card login">
+    <h1>Staff sign-in</h1>
+    <p>Use the email and password the owner set when they accepted the invitation.</p>
+    <form id="login-form" novalidate>
+      <label>Email<input type="email" id="email" name="email" autocomplete="username" required></label>
+      <label>Password<input type="password" id="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" id="login-btn" style="width:100%">Sign in</button>
+    </form>
+    <p id="login-msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- Booking list -->
+  <section id="list-view" class="card" hidden aria-labelledby="list-title">
+    <div class="bar">
+      <h2 id="list-title">Booking requests</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost small" id="refresh" type="button">Refresh</button>
+        <button class="btn small" id="export" type="button">Download CSV</button>
+      </div>
+    </div>
+    <div class="counts" id="counts"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Received</th><th>Customer</th><th>Job</th><th>Preferred</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="list-msg" role="status" aria-live="polite"></p>
+  </section>
+</div>
+
+<script type="module">
+// Fill in these two values from Supabase: Project Settings > API.
+// The anon key is designed to be public. Row Level Security protects the data.
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR-ANON-KEY";
+const STATUSES = ["new", "confirmed", "done", "cancelled"];
+
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $ = id => document.getElementById(id);
+const loginView = $("login-view"), listView = $("list-view"), signout = $("signout");
+const loginMsg = $("login-msg"), listMsg = $("list-msg");
+let latest = [];
+
+const fmt = iso => iso ? new Date(iso).toLocaleString("en-GB", { timeZone: "Africa/Accra", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) : "";
+
+function cell(text, sub) {
+  const td = document.createElement("td");
+  td.textContent = text || "—";
+  if (sub) { const s = document.createElement("small"); s.textContent = sub; td.appendChild(s); }
+  return td;
+}
+
+function render(rows) {
+  latest = rows;
+  const tbody = $("rows");
+  tbody.replaceChildren();
+  const tally = Object.fromEntries(STATUSES.map(s => [s, 0]));
+  rows.forEach(b => {
+    const st = STATUSES.includes(b.status) ? b.status : "new";
+    tally[st]++;
+    const tr = document.createElement("tr");
+    tr.appendChild(cell(fmt(b.created_at)));
+    tr.appendChild(cell(b.name, b.phone));
+    tr.appendChild(cell(b.service, [b.vehicle, b.notes].filter(Boolean).join(" · ").slice(0, 160)));
+    tr.appendChild(cell(b.preferred));
+    const td = document.createElement("td");
+    const sel = document.createElement("select");
+    sel.className = "status";
+    sel.setAttribute("aria-label", "Status for " + (b.name || "booking"));
+    STATUSES.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; if (s === st) o.selected = true; sel.appendChild(o); });
+    sel.addEventListener("change", async () => {
+      sel.disabled = true;
+      listMsg.className = ""; listMsg.textContent = "Saving...";
+      const { error } = await sb.from("bookings").update({ status: sel.value, updated_at: new Date().toISOString() }).eq("id", b.id);
+      sel.disabled = false;
+      if (error) { listMsg.className = "err"; listMsg.textContent = "Could not save: " + error.message; sel.value = st; }
+      else { listMsg.className = "ok"; listMsg.textContent = "Saved."; b.status = sel.value; }
+    });
+    td.appendChild(sel);
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+  if (!rows.length) {
+    const tr = document.createElement("tr"); const td = document.createElement("td");
+    td.colSpan = 5; td.className = "empty"; td.textContent = "No booking requests yet.";
+    tr.appendChild(td); tbody.appendChild(tr);
+  }
+  $("counts").replaceChildren(...STATUSES.map(s => {
+    const c = document.createElement("span"); c.className = "chip";
+    const b = document.createElement("b"); b.textContent = tally[s];
+    c.append(s + " ", b); return c;
+  }));
+}
+
+async function loadBookings() {
+  listMsg.className = ""; listMsg.textContent = "Loading...";
+  // Row Level Security returns an empty list (not an error) to people who aren't staff,
+  // so check the staff list first to give a clear message.
+  const { data: me } = await sb.from("staff").select("email");
+  if (!me || me.length === 0) {
+    listMsg.className = "err";
+    listMsg.textContent = "This account is not on the staff list. Ask the workshop owner to add you.";
+    listView.querySelector("#rows").replaceChildren();
+    $("counts").replaceChildren();
+    return;
+  }
+  const { data, error } = await sb.from("bookings").select("*").order("created_at", { ascending: false }).limit(500);
+  if (error) {
+    listMsg.className = "err";
+    listMsg.textContent = "Could not load bookings. This account may not be on the staff list.";
+    return;
+  }
+  listMsg.textContent = "";
+  render(data);
+}
+
+function showList() {
+  loginView.hidden = true; listView.hidden = false; signout.hidden = false;
+  loadBookings();
+}
+function showLogin() {
+  listView.hidden = true; loginView.hidden = false; signout.hidden = true;
+}
+
+$("login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("email").value.trim().toLowerCase();
+  const password = $("password").value;
+  if (!email || !password) { loginMsg.className = "err"; loginMsg.textContent = "Enter your email and password."; return; }
+  $("login-btn").disabled = true;
+  loginMsg.className = ""; loginMsg.textContent = "Signing in...";
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  $("login-btn").disabled = false;
+  if (error) { loginMsg.className = "err"; loginMsg.textContent = "Email or password is not right."; return; }
+  $("password").value = "";
+  loginMsg.textContent = "";
+  showList();
+});
+
+signout.addEventListener("click", async () => { await sb.auth.signOut(); showLogin(); });
+$("refresh").addEventListener("click", loadBookings);
+
+const csvCell = v => {
+  let s = String(v ?? "");
+  if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formula injection
+  return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+$("export").addEventListener("click", () => {
+  const head = ["Received", "Name", "Phone", "Vehicle", "Service", "Preferred", "Status", "Notes"];
+  const lines = [head.join(",")].concat(latest.map(b =>
+    [b.created_at, b.name, b.phone, b.vehicle, b.service, b.preferred, b.status, b.notes].map(csvCell).join(",")));
+  const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "bookings-" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// Already signed in from a previous visit?
+const { data: { session } } = await sb.auth.getSession();
+if (session) showList();
+</script>
+</body>
+</html>
